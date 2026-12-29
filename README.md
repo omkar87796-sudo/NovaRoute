@@ -1,6 +1,6 @@
 <p align="center">
   <a href="https://github.com/omkar87796-sudo/NovaRoute">
-    <img src="https://raw.githubusercontent.com/omkar87796-sudo/NovaRoute/main/public/logo.svg" width="120" alt="NovaRoute Logo" />
+    <img src="https://raw.githubusercontent.com/omkar87796-sudo/NovaRoute/main/public/logo.svg" width="240" alt="NovaRoute Logo" />
   </a>
 </p>
 
