@@ -40,8 +40,8 @@
     <text x="50" y="92" font-family="Arial, sans-serif" font-size="10" fill="#64748b" text-anchor="middle" letter-spacing="1">AI</text>
   </g>
 
-  <text x="170" y="225" font-family="Arial, sans-serif" font-size="48" font-weight="900" fill="#ffffff" letter-spacing="-2">NovaRoute</text>
-  <text x="170" y="270" font-family="Arial, sans-serif" font-size="20" fill="#cbd5e1" font-weight="500">Free AI Coding Gateway • OpenAI-Compatible • No API Key • No Credit Card</text>
+  <text x="170" y="225" font-family="Arial, sans-serif" font-size="44" font-weight="900" fill="#ffffff" letter-spacing="-2">NovaRoute</text>
+  <text x="170" y="270" font-family="Arial, sans-serif" font-size="16" fill="#94a3b8" font-weight="400">Free AI Gateway • No API Key • No Credit Card</text>
 
   <line x1="170" y1="300" x2="550" y2="300" stroke="#334155" stroke-width="1" opacity="0.6" />
 
