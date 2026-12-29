@@ -1,8 +1,16 @@
-# NovaRoute
+<p align="center">
+  <a href="https://github.com/omkar87796-sudo/NovaRoute">
+    <img src="https://raw.githubusercontent.com/omkar87796-sudo/NovaRoute/main/public/logo.svg" width="120" alt="NovaRoute Logo" />
+  </a>
+</p>
 
-**Free AI coding gateway** — your own OmniRoute-style platform with exactly 3 free Kilo Code models.
+<h1 align="center">NovaRoute</h1>
 
-> Use this instead of OmniRoute. No signup, no API key, no credit card. Just run it and start coding.
+<p align="center"><b>Free AI coding gateway</b> — your own OmniRoute-style platform with exactly 3 free Kilo Code models.</p>
+
+<p align="center">
+  Use this instead of OmniRoute. No signup, no API key, no credit card. Just run it and start coding.
+</p>
 
 ## Quick Start (Usage Log)
 
