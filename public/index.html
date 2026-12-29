@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NovaRoute — Free AI Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --bg: #030712;
+      --bg-elevated: #0f172a;
+      --card: #111827;
+      --card-hover: #1a2332;
+      --border: #1f2937;
+      --border-subtle: #18212f;
+      --border-hover: #374151;
+      --text: #f9fafb;
+      --text-secondary: #d1d5db;
+      --muted: #6b7280;
+      --accent: #22d3ee;
+      --accent-hover: #67e8f9;
+      --accent-glow: rgba(34, 211, 238, 0.15);
+      --free: #34d399;
+      --free-glow: rgba(52, 211, 153, 0.15);
+      --danger: #f87171;
+      --gradient: linear-gradient(135deg, #22d3ee 0%, #818cf8 50%, #c084fc 100%);
+      --gradient-soft: linear-gradient(135deg, rgba(34,211,238,0.1) 0%, rgba(129,140,248,0.1) 50%, rgba(192,132,252,0.1) 100%);
+    }
+    html, body { height: 100%; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      overflow: hidden;
+      display: flex;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Background effects */
+    body::before {
+      content: '';
+      position: fixed;
+      top: -50%; left: -50%;
+      width: 200%; height: 200%;
+      background: radial-gradient(circle at 20% 30%, rgba(34,211,238,0.03) 0%, transparent 50%),
+                  radial-gradient(circle at 80% 70%, rgba(129,140,248,0.03) 0%, transparent 50%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: 380px;
+      background: var(--card);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+      overflow: hidden;
+      position: relative;
+      z-index: 1;
+    }
+    .sidebar-header {
+      padding: 32px 28px 24px;
+      border-bottom: 1px solid var(--border);
+      background: linear-gradient(180deg, rgba(34,211,238,0.02) 0%, transparent 100%);
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 4px;
+    }
+    .logo-mark {
+      width: 44px; height: 44px;
+      background: var(--gradient);
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 1.4rem; color: #fff;
+      box-shadow: 0 0 24px rgba(34, 211, 238, 0.4), 0 0 48px rgba(34, 211, 238, 0.1);
+      position: relative;
+    }
+    .logo-mark::after {
+      content: '';
+      position: absolute;
+      inset: -2px;
+      background: var(--gradient);
+      border-radius: 14px;
+      filter: blur(12px);
+      opacity: 0.3;
+      z-index: -1;
+    }
+    .logo-text { font-size: 1.4rem; font-weight: 700; letter-spacing: -0.5px; }
+    .logo-sub { font-size: 0.8rem; color: var(--muted); margin-top: 2px; font-weight: 400; }
+
+    .sidebar-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+    }
+
+    .section-title {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: var(--muted);
+      margin-bottom: 14px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .section-title::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, var(--border), transparent);
+    }
+
+    /* Model cards */
+    .model-list { display: flex; flex-direction: column; gap: 8px; }
+    .model-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .model-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: var(--gradient-soft);
+      opacity: 0;
+      transition: opacity 0.2s;
+    }
+    .model-card:hover { border-color: var(--border-hover); }
+    .model-card:hover::before { opacity: 1; }
+    .model-card.selected {
+      border-color: var(--accent);
+      background: var(--accent-glow);
+      box-shadow: 0 0 0 1px var(--accent-glow), inset 0 0 20px var(--accent-glow);
+    }
+    .model-card.selected::before { opacity: 0; }
+    .model-info { display: flex; flex-direction: column; gap: 3px; position: relative; z-index: 1; }
+    .model-name { font-weight: 600; font-size: 0.9rem; color: var(--text); font-family: 'JetBrains Mono', monospace; }
+    .model-desc { font-size: 0.76rem; color: var(--muted); }
+    .model-badge {
+      font-size: 0.65rem; font-weight: 700; text-transform: uppercase;
+      color: var(--free); border: 1px solid rgba(52, 211, 153, 0.3);
+      padding: 3px 10px; border-radius: 20px; background: var(--free-glow);
+      letter-spacing: 0.5px; position: relative; z-index: 1;
+    }
+
+    /* API Panel */
+    .api-panel {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      overflow: hidden;
+    }
+    .api-row {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .api-row:last-of-type { border-bottom: none; padding-bottom: 0; }
+    .api-label { font-size: 0.75rem; color: var(--muted); font-weight: 500; }
+    .api-value-row { display: flex; align-items: center; gap: 8px; }
+    .api-value {
+      background: #030712; border: 1px solid var(--border); border-radius: 8px;
+      padding: 6px 12px; font-family: 'JetBrains Mono', 'SF Mono', Monaco, monospace;
+      font-size: 0.78rem; color: var(--accent); max-width: 160px;
+      overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    }
+    .copy-btn {
+      background: var(--card); border: 1px solid var(--border); border-radius: 6px;
+      width: 28px; height: 28px; display: flex; align-items: center; justify-content: center;
+      cursor: pointer; color: var(--muted); font-size: 0.75rem; transition: all 0.15s;
+    }
+    .copy-btn:hover { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+
+    .api-example {
+      margin-top: 16px; padding: 16px; background: #030712;
+      border: 1px solid var(--border); border-radius: 10px;
+    }
+    .api-example-header {
+      font-size: 0.7rem; color: var(--muted); text-transform: uppercase;
+      letter-spacing: 1px; margin-bottom: 10px; font-weight: 600;
+    }
+    .api-example pre {
+      font-family: 'JetBrains Mono', 'SF Mono', Monaco, monospace; font-size: 0.75rem;
+      color: var(--text-secondary); line-height: 1.6; white-space: pre-wrap; word-break: break-all;
+    }
+    .api-example code { color: var(--accent); }
+
+    .api-note {
+      margin-top: 14px; font-size: 0.76rem; color: var(--muted);
+      padding: 12px 14px; background: #030712; border-radius: 10px;
+      border-left: 3px solid var(--accent); line-height: 1.5;
+    }
+    .api-note code { color: var(--accent); background: transparent; padding: 0; font-size: 0.76rem; }
+
+    .about-text {
+      font-size: 0.8rem; color: var(--muted); line-height: 1.7;
+    }
+    .about-text strong { color: var(--text-secondary); }
+    .about-text .free { color: var(--free); font-weight: 600; }
+
+    /* Main area */
+    .main { flex: 1; display: flex; flex-direction: column; overflow: hidden; position: relative; z-index: 1; }
+
+    .header {
+      background: rgba(17, 24, 39, 0.8); border-bottom: 1px solid var(--border);
+      padding: 20px 40px; display: flex; justify-content: space-between; align-items: center;
+      backdrop-filter: blur(16px);
+    }
+    .header-left { display: flex; flex-direction: column; gap: 2px; }
+    .header-title { font-size: 1.1rem; font-weight: 600; letter-spacing: -0.3px; }
+    .header-sub { font-size: 0.8rem; color: var(--muted); }
+    .status-indicator {
+      display: flex; align-items: center; gap: 8px; font-size: 0.8rem;
+      color: var(--free); background: var(--free-glow);
+      padding: 6px 14px; border-radius: 20px; border: 1px solid rgba(52, 211, 153, 0.2);
+    }
+    .status-dot { width: 7px; height: 7px; background: var(--free); border-radius: 50%; animation: pulse 2s infinite; }
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
+
+    .chat-container {
+      flex: 1; display: flex; flex-direction: column; overflow: hidden;
+      padding: 32px 40px;
+    }
+    .messages {
+      flex: 1; overflow-y: auto; padding-right: 16px;
+      display: flex; flex-direction: column; gap: 18px;
+      margin-bottom: 24px;
+    }
+    .message {
+      max-width: 75%; padding: 14px 18px; border-radius: 16px;
+      line-height: 1.6; font-size: 0.92rem; white-space: pre-wrap;
+      animation: fadeIn 0.2s ease;
+    }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+    .message.user {
+      align-self: flex-end; background: var(--gradient);
+      color: #fff; border-bottom-right-radius: 4px;
+      box-shadow: 0 4px 12px rgba(34, 211, 238, 0.15);
+    }
+    .message.assistant {
+      align-self: flex-start; background: var(--card); border: 1px solid var(--border);
+      color: var(--text); border-bottom-left-radius: 4px;
+    }
+    .message.system {
+      align-self: center; font-size: 0.78rem; color: var(--muted);
+      background: transparent; border: none; padding: 6px 0; max-width: 100%; text-align: center;
+    }
+
+    .input-wrapper {
+      border-top: 1px solid var(--border); padding-top: 20px;
+      display: flex; gap: 12px; align-items: flex-end;
+    }
+    textarea {
+      flex: 1; background: var(--bg); border: 1px solid var(--border); border-radius: 12px;
+      padding: 14px 18px; color: var(--text); font-family: inherit; font-size: 0.92rem;
+      resize: none; min-height: 52px; max-height: 140px; transition: border-color 0.2s;
+    }
+    textarea:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-glow); }
+    textarea::placeholder { color: var(--muted); }
+    button.send {
+      background: var(--gradient); color: #fff; border: none; border-radius: 12px;
+      padding: 0 28px; font-weight: 600; cursor: pointer; font-size: 0.9rem;
+      min-height: 52px; display: flex; align-items: center; justify-content: center;
+      transition: all 0.2s; box-shadow: 0 4px 12px rgba(34, 211, 238, 0.2);
+    }
+    button.send:hover { transform: translateY(-1px); box-shadow: 0 6px 16px rgba(34, 211, 238, 0.3); }
+    button.send:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+
+    .status-bar {
+      font-size: 0.75rem; color: var(--muted); margin-top: 10px; min-height: 20px;
+    }
+    .error-msg { color: var(--danger); font-size: 0.82rem; margin-top: 8px; }
+
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #27272a; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #3f3f46; }
+
+    @media (max-width: 768px) {
+      .sidebar { width: 280px; padding: 24px 16px; }
+      .header, .chat-container { padding-left: 24px; padding-right: 24px; }
+      .message { max-width: 85%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="sidebar">
+    <div class="sidebar-header">
+      <div class="logo">
+        <div class="logo-mark">NR</div>
+        <div>
+          <div class="logo-text">NovaRoute</div>
+          <div class="logo-sub">Free AI Studio & Gateway</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sidebar-body">
+      <div class="section">
+        <div class="section-title">Models</div>
+        <div class="model-list" id="model-list"></div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">API Access</div>
+        <div class="api-panel">
+          <div class="api-row">
+            <span class="api-label">Base URL</span>
+            <div class="api-value-row">
+              <span class="api-value" id="api-base">http://localhost:4000/v1</span>
+              <button class="copy-btn" onclick="copyText('api-base')" title="Copy">📋</button>
+            </div>
+          </div>
+          <div class="api-row">
+            <span class="api-label">Endpoint</span>
+            <div class="api-value-row">
+              <span class="api-value" id="endpoint">POST /chat/completions</span>
+              <button class="copy-btn" onclick="copyText('endpoint')" title="Copy">📋</button>
+            </div>
+          </div>
+          <div class="api-row">
+            <span class="api-label">API Key</span>
+            <span class="api-value">Not required</span>
+          </div>
+          <div class="api-row">
+            <span class="api-label">Usage (24h)</span>
+            <div class="api-value-row" style="gap:12px;">
+              <span id="usage-tokens" class="api-value">0 tokens</span>
+              <span id="usage-requests" class="api-value">0 req</span>
+            </div>
+          </div>
+
+          <div class="api-example">
+            <div class="api-example-header">cURL Example</div>
+            <pre><code>curl http://localhost:4000/v1/chat/completions \
+  -H "Content-Type: application/json" \
+  -d '{"model":"kc/kilo-auto/free","messages":[{"role":"user","content":"write a python hello world"}]}'</code></pre>
+          </div>
+
+          <div class="api-note">
+            💡 Point your AI agent (Claude Code, Cursor, Cline, Copilot) at <code>http://localhost:4000/v1</code>. No API key needed — all 3 models are free.
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">About</div>
+        <div class="about-text">
+          NovaRoute is a free AI gateway that routes to exactly 3 Kilo Code models:<br><br>
+          • <strong>kc/kilo-auto/free</strong> — Auto router<br>
+          • <strong>kc/particle-ai/particle-1:free</strong> — Particle AI<br>
+          • <strong>kc/nvidia/nemotron-3.5-lightning:free</strong> — NVIDIA Lightning<br><br>
+          All models: <span class="free">FREE</span> · No signup · No credit card
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="main">
+    <div class="header">
+      <div class="header-left">
+        <div class="header-title">NovaRoute Studio</div>
+        <div class="header-sub">Free AI coding gateway</div>
+      </div>
+      <div class="status-indicator">
+        <div class="status-dot"></div>
+        <span id="server-status">Connected</span>
+      </div>
+    </div>
+
+    <div class="chat-container">
+      <div class="messages" id="messages">
+        <div class="message system">NovaRoute is ready. Select a model from the left and start coding.</div>
+      </div>
+      <div class="input-wrapper">
+        <textarea id="input" placeholder="Ask about coding… (e.g. &quot;write a python hello world&quot;, &quot;explain recursion in javascript&quot;)"></textarea>
+        <button class="send" id="send">Send</button>
+      </div>
+      <div class="status-bar" id="status"></div>
+      <div class="error-msg" id="error"></div>
+    </div>
+  </div>
+
+  <script>
+    const MODELS = [
+      { id: 'kc/kilo-auto/free', name: 'kilo-auto/free', desc: 'Auto-rotates through available free models' },
+      { id: 'kc/particle-ai/particle-1:free', name: 'particle-1:free', desc: 'Particle AI — text + image capable' },
+      { id: 'kc/nvidia/nemotron-3.5-lightning:free', name: 'nemotron-3.5-lightning:free', desc: 'NVIDIA — fast 1M context window' }
+    ];
+
+    let selectedModel = MODELS[0].id;
+    const modelList = document.getElementById('model-list');
+    const messagesEl = document.getElementById('messages');
+    const inputEl = document.getElementById('input');
+    const sendBtn = document.getElementById('send');
+    const statusEl = document.getElementById('status');
+    const errorEl = document.getElementById('error');
+    const serverStatusEl = document.getElementById('server-status');
+
+    MODELS.forEach(m => {
+      const div = document.createElement('div');
+      div.className = 'model-card' + (m.id === selectedModel ? ' selected' : '');
+      div.innerHTML = `
+        <div class="model-info">
+          <div class="model-name">${m.name}</div>
+          <div class="model-desc">${m.desc}</div>
+        </div>
+        <div class="model-badge">FREE</div>
+      `;
+      div.onclick = () => {
+        selectedModel = m.id;
+        document.querySelectorAll('.model-card').forEach(c => c.classList.remove('selected'));
+        div.classList.add('selected');
+      };
+      modelList.appendChild(div);
+    });
+
+    function addMessage(role, content) {
+      const div = document.createElement('div');
+      div.className = 'message ' + role;
+      div.textContent = content;
+      messagesEl.appendChild(div);
+      messagesEl.scrollTop = messagesEl.scrollHeight;
+    }
+
+    async function sendMessage() {
+      const text = inputEl.value.trim();
+      if (!text) return;
+      inputEl.value = '';
+      sendBtn.disabled = true;
+      statusEl.textContent = 'Sending…';
+      errorEl.textContent = '';
+
+      addMessage('user', text);
+
+      try {
+        const res = await fetch('http://localhost:4000/v1/chat/completions', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            model: selectedModel,
+            messages: [{ role: 'user', content: text }],
+            temperature: 0.7
+          })
+        });
+
+        if (!res.ok) {
+          const err = await res.json().catch(() => ({}));
+          throw new Error(err.error?.message || 'Request failed');
+        }
+
+        const data = await res.json();
+        const content = data.choices?.[0]?.message?.content || 'No response';
+        addMessage('assistant', content);
+        statusEl.textContent = '';
+      } catch (err) {
+        errorEl.textContent = err.message;
+        statusEl.textContent = '';
+      } finally {
+        sendBtn.disabled = false;
+      }
+    }
+
+    sendBtn.onclick = sendMessage;
+    inputEl.onkeypress = (e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendMessage(); } };
+
+    function copyText(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      const text = el.textContent;
+      navigator.clipboard.writeText(text);
+      const orig = el.textContent;
+      el.textContent = 'Copied!';
+      setTimeout(() => el.textContent = orig, 1500);
+    }
+
+    async function loadUsage() {
+      try {
+        const res = await fetch('http://localhost:4000/api/usage');
+        const data = await res.json();
+        document.getElementById('usage-tokens').textContent = data.tokens.toLocaleString() + ' tokens';
+        document.getElementById('usage-requests').textContent = data.requests + ' req';
+      } catch (e) {}
+    }
+
+    fetch('http://localhost:4000/v1/models')
+      .then(r => r.json())
+      .then(data => {
+        serverStatusEl.textContent = `Online — ${data.data.length} models`;
+        statusEl.textContent = `Ready — ${data.data.length} free models available`;
+      })
+      .catch(() => {
+        serverStatusEl.textContent = 'Offline';
+        serverStatusEl.style.color = '#f87171';
+        statusEl.textContent = 'Server check failed — is NovaRoute running?';
+        statusEl.style.color = '#f87171';
+      });
+  </script>
+</body>
+</html>
