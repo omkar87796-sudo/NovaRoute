@@ -1,0 +1,72 @@
+<svg width="1200" height="630" viewBox="0 0 1200 630" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#020617;stop-opacity:1" />
+      <stop offset="40%" style="stop-color:#0f172a;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#020617;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="accentGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#22d3ee;stop-opacity:1" />
+      <stop offset="50%" style="stop-color:#818cf8;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#c084fc;stop-opacity:1" />
+    </linearGradient>
+    <filter id="softGlow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="25" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+  </defs>
+
+  <rect width="1200" height="630" fill="url(#bgGrad)" />
+
+  <pattern id="grid" x="0" y="0" width="40" height="40" patternUnits="userSpaceOnUse">
+    <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#1e293b" stroke-width="0.5" opacity="0.3"/>
+  </pattern>
+  <rect width="1200" height="630" fill="url(#grid)" opacity="0.4"/>
+
+  <circle cx="80" cy="315" r="180" fill="url(#accentGrad)" opacity="0.08" filter="softGlow" />
+  <circle cx="1120" cy="280" r="200" fill="url(#accentGrad)" opacity="0.06" filter="softGlow" />
+  <ellipse cx="600" cy="315" rx="400" ry="120" fill="url(#accentGrad)" opacity="0.04" filter="softGlow" />
+
+  <g transform="translate(50, 160)">
+    <rect width="100" height="100" rx="24" fill="#0f172a" stroke="#22d3ee" stroke-width="2" />
+    <rect width="100" height="100" rx="24" fill="none" stroke="url(#accentGrad)" stroke-width="1.5" opacity="0.6" />
+    <path d="M 25 25 L 75 25 L 75 75 L 25 75 Z" fill="none" stroke="#22d3ee" stroke-width="1" opacity="0.4" />
+    <circle cx="37" cy="37" r="3" fill="#22d3ee" />
+    <circle cx="63" cy="37" r="3" fill="#818cf8" />
+    <circle cx="37" cy="63" r="3" fill="#c084fc" />
+    <circle cx="63" cy="63" r="3" fill="#22d3ee" />
+    <line x1="37" y1="37" x2="63" y2="63" stroke="#22d3ee" stroke-width="1" opacity="0.5" />
+    <text x="50" y="68" font-family="Arial, sans-serif" font-size="30" font-weight="900" fill="#ffffff" text-anchor="middle" letter-spacing="-3">NR</text>
+    <text x="50" y="92" font-family="Arial, sans-serif" font-size="10" fill="#64748b" text-anchor="middle" letter-spacing="1">AI</text>
+  </g>
+
+  <text x="170" y="225" font-family="Arial, sans-serif" font-size="48" font-weight="900" fill="#ffffff" letter-spacing="-2">NovaRoute</text>
+  <text x="170" y="270" font-family="Arial, sans-serif" font-size="20" fill="#cbd5e1" font-weight="500">Free AI Coding Gateway • OpenAI-Compatible • No API Key • No Credit Card</text>
+
+  <line x1="170" y1="300" x2="550" y2="300" stroke="#334155" stroke-width="1" opacity="0.6" />
+
+  <g transform="translate(170, 330)">
+    <rect x="0" y="0" width="280" height="44" rx="12" fill="#0f172a" stroke="#22d3ee" stroke-width="1" />
+    <circle cx="22" cy="22" r="8" fill="#22d3ee" />
+    <text x="42" y="29" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#ffffff">kilo-auto/free</text>
+
+    <rect x="300" y="0" width="280" height="44" rx="12" fill="#0f172a" stroke="#818cf8" stroke-width="1" />
+    <circle cx="322" cy="22" r="8" fill="#818cf8" />
+    <text x="342" y="29" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#ffffff">particle-1:free</text>
+
+    <rect x="430" y="0" width="280" height="44" rx="12" fill="#0f172a" stroke="#c084fc" stroke-width="1" />
+    <circle cx="452" cy="22" r="8" fill="#c084fc" />
+    <text x="472" y="29" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#ffffff">nemotron-lightning</text>
+  </g>
+
+  <g transform="translate(170, 400)">
+    <text x="0" y="0" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#22d3ee">FREE</text>
+    <text x="90" y="0" font-family="Arial, sans-serif" font-size="16" fill="#94a3b8">| No Signup | No Card | No Limits</text>
+    <text x="340" y="0" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#818cf8">• 3 Models</text>
+    <text x="500" y="0" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#c084fc">• OpenAI API</text>
+  </g>
+
+  <text x="170" y="460" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#ffffff" text-decoration="underline">github.com/omkar87796-sudo/NovaRoute</text>
+
+  <rect x="0" y="620" width="1200" height="10" fill="url(#accentGrad)" />
+</svg>
